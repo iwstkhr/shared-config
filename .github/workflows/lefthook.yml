@@ -22,7 +22,8 @@ permissions:
 
 jobs:
   lefthook:
-    runs-on: ubuntu-slim
+    # Not ubuntu-slim: slow runs there exceeded Trivy's 5-minute timeout and the 15-minute job limit
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
       # Job-level if conditions cannot read secrets, so expose only whether Slack is configured
@@ -42,7 +43,7 @@ jobs:
 
       # Install the Git hooks so lefthook fetches the remote configs, then run the pre-commit jobs on every file
       # fail_on_changes in the shared config fails the run when a fixer changes a file, and prints the diff in CI
-      # Trivy's DB is not cached: restoring a cache takes longer on this runner than downloading,
+      # Trivy's DB is not cached: restoring a cache took longer on ubuntu-slim than downloading,
       # and the download overlaps with semgrep in the parallel checks group
       - name: Run lefthook
         run: |
