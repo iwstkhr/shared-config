@@ -18,7 +18,9 @@
   ],
   "labels": ["dependencies"],
   "timezone": "Asia/Tokyo",
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "minimumReleaseAge": "7 days",
   "rebaseWhen": "conflicted",
   "lockFileMaintenance": {
