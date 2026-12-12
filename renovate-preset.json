@@ -6,6 +6,16 @@
     "customManagers:biomeVersions",
     "customManagers:githubActionsVersions"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update biome in mise.toml, whose short name Renovate's mise manager does not recognize",
+      "managerFilePatterns": ["/(^|/)mise\\.toml$/"],
+      "matchStrings": ["\\nbiome = \"(?<currentValue>[^\"]+)\""],
+      "depNameTemplate": "@biomejs/biome",
+      "datasourceTemplate": "npm"
+    }
+  ],
   "labels": ["dependencies"],
   "timezone": "Asia/Tokyo",
   "dependencyDashboard": true,

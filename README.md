@@ -72,7 +72,7 @@ uv = "0.13.5"
 
 # Tools
 actionlint = "1.7.12"
-biome = "2.6.2"
+biome = "2.6.10"
 cocogitto = "7.0.0"
 editorconfig-checker = "4.0.2"
 gitleaks = "8.30.1"
