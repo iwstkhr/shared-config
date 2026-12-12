@@ -26,6 +26,9 @@ jobs:
     name: Validate
     runs-on: ubuntu-slim
     timeout-minutes: 10
+    outputs:
+      # Job-level if conditions cannot read secrets, so expose only whether Slack is configured
+      slack-enabled: ${{ secrets.SLACK_BOT_TOKEN != '' && secrets.SLACK_CHANNEL_ID != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,3 +45,15 @@ jobs:
       # --strict also fails when the config uses options that need migration.
       - name: Run renovate-config-validator
         run: npx --yes --package renovate -- renovate-config-validator --strict --no-global renovate-preset.json renovate.json
+
+  notify:
+    name: Notify
+    needs: validate
+    # Notify only on failure, and skip when the Slack secrets are missing, such as in pull requests from forks
+    if: ${{ failure() && needs.validate.outputs.slack-enabled == 'true' }}
+    uses: ./.github/workflows/slack-notify.yml
+    with:
+      status: ${{ needs.validate.result }}
+    secrets:
+      SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}

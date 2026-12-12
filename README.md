@@ -378,3 +378,5 @@ npx --yes --package renovate -- renovate-config-validator --strict --no-global r
 ```
 
 `--no-global` validates the files as repository config rather than self-hosted global config, and `--strict` also fails when an option needs migration. The validator does not fetch presets referenced in `extends`, so a wrong preset name only shows up on the Dependency Dashboard after Renovate runs.
+
+When the validation fails, the workflow posts to Slack through [slack-notify.yml](.github/workflows/slack-notify.yml) if the `SLACK_BOT_TOKEN` and `SLACK_CHANNEL_ID` secrets are set in this repository (see [Slack notifications](#slack-notifications)).
