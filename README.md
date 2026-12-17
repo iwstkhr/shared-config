@@ -343,7 +343,7 @@ Renovate reads the preset from the default branch, so changes take effect in eve
 | Preset | Purpose |
 | --- | --- |
 | `config:recommended` | Renovate's recommended settings |
-| `helpers:pinGitHubActionDigests` | Pin GitHub Actions to digests |
+| `helpers:pinGitHubActionDigestsToSemver` | Pin GitHub Actions to digests, with the full semver version (such as `# v3.0.6`) in the comment |
 | `customManagers:biomeVersions` | Detect Biome versions with a custom manager |
 | `customManagers:githubActionsVersions` | Update `_VERSION` environment variables marked with `# renovate:` comments in GitHub Actions workflows |
 
