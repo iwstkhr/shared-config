@@ -67,8 +67,8 @@ Repositories need lefthook and the tools for the jobs that match their files ins
 ```toml
 [tools]
 # Runtimes
-python = "3.14.10"
-uv = "0.13.5"
+python = "3.15.3"
+uv = "0.13.14"
 
 # Tools
 actionlint = "1.7.12"
@@ -76,12 +76,12 @@ biome = "2.6.10"
 cocogitto = "7.0.0"
 editorconfig-checker = "4.0.2"
 gitleaks = "8.30.1"
-lefthook = "2.2.2"
-ruff = "0.17.2"
-rumdl = "0.3.2"
-semgrep = "1.182.1"
-shellcheck = "0.11.0"
-trivy = "0.76.1"
+lefthook = "2.3.2"
+ruff = "0.17.7"
+rumdl = "0.4.2"
+semgrep = "1.189.0"
+shellcheck = "0.12.0"
+trivy = "0.77.0"
 yamllint = "1.38.0"
 ```
 
@@ -368,7 +368,6 @@ Creates a lock file maintenance PR before 5:00 AM (Asia/Tokyo) every Monday and 
 | Minor updates of npm packages from `0.x` versions | Since semver allows breaking changes in `0.x` minor releases, open a separate PR (not grouped), add the `ai-review` label alongside `dependencies`, and request review from `iwstkhr` (no automerge). The `breaking-change` label is not added because these updates are not necessarily breaking. Other managers, such as mise, follow the minor / patch rule above |
 | GitHub Actions pin / digest updates | Automerge |
 | Reusable workflows from `iwstkhr/shared-config` | Do not pin to a digest (`pinDigests: false`), so callers keep following `@main` |
-| Python version in `mise.toml` | Keep below 3.15 (`allowedVersions: "<3.15"`), because semgrep fails on Python 3.15. Remove the rule once semgrep supports 3.15 |
 
 ### Validation
 
