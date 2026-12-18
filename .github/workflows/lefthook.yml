@@ -55,7 +55,7 @@ jobs:
     needs: lefthook
     if: ${{ failure() && needs.lefthook.outputs.slack-enabled == 'true' }}
     # Reference this repository explicitly so the call resolves the same way from every caller
-    uses: iwstkhr/shared-config/.github/workflows/slack-notify.yml@main
+    uses: iwstkhr/shared-config/.github/workflows/slack-notify.yml@c43ee9beadfd2dce27a90e1e330b06198065b939 # main
     with:
       status: ${{ needs.lefthook.result }}
     secrets:
