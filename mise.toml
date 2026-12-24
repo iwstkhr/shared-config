@@ -5,7 +5,7 @@
 # uv installs semgrep and yamllint into virtual environments that use this Python
 python = "3.15.3"
 # Without uv, mise falls back to pipx, which is much slower and uses the system Python instead
-uv = "0.13.16"
+uv = "0.13.17"
 
 # Tools
 actionlint = "1.7.12"
