@@ -36,7 +36,7 @@ jobs:
 
       # lefthook and every tool its jobs run come from the calling repository's mise.toml
       - name: Setup mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           # Match minimumReleaseAge in the Renovate preset
           minimum_release_age: 7d
